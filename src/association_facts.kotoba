@@ -18,73 +18,245 @@
 
 (defn association-covered? [a :string] :bool (string=? a "wko"))
 
-(defn entry-count [a :string] :i64 (if (association-covered? a) 2 0))
+(defn entry-count [a :string] :i64 (if (association-covered? a) 10 0))
 
 (defn valid-entry? [a :string i :i64] :bool
-  (if (association-covered? a) (if (< i 0) false (< i 2)) false))
+  (if (association-covered? a) (if (< i 0) false (< i 10)) false))
 
 (defn entry-field [a :string i :i64 f :string] [:option :string]
   (if (valid-entry? a i)
-    (if (= i 0)
-      (cond
-        (string=? f "id") (option-some-of [:option :string] "wko.handelskammergesetz-1946-07-24")
-        (string=? f "title") (option-some-of [:option :string] "Neues Handelskammergesetz establishes Bundeskammer der gewerblichen Wirtschaft (Geschichte der Wirtschaftskammern Österreichs)")
-        (string=? f "association") (option-some-of [:option :string] "wko")
-        (string=? f "isic") (option-some-of [:option :string] "9411")
-        (string=? f "country") (option-some-of [:option :string] "AUT")
-        (string=? f "kind") (option-some-of [:option :string] "governance-program")
-        (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/stmk/wko/geschichte-wirtschaftskammern-oesterreichs-steiermark")
-        (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
-        (string=? f "established-date") (option-some-of [:option :string] "1946-07-24")
-        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
-        :else (option-none-of [:option :string])
-        )
-      (cond
-        (string=? f "id") (option-some-of [:option :string] "wko.first-handelskammer-wien-1848")
-        (string=? f "title") (option-some-of [:option :string] "Errichtung der ersten österreichischen Handelskammer in Wien (Geschichte der Wirtschaftskammern Österreichs)")
-        (string=? f "association") (option-some-of [:option :string] "wko")
-        (string=? f "isic") (option-some-of [:option :string] "9411")
-        (string=? f "country") (option-some-of [:option :string] "AUT")
-        (string=? f "kind") (option-some-of [:option :string] "governance-program")
-        (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/stmk/wko/geschichte-wirtschaftskammern-oesterreichs-steiermark")
-        (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
-        (string=? f "established-date") (option-some-of [:option :string] "1848")
-        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
-        :else (option-none-of [:option :string])
-        )
-      )
+    (cond
+        (= i 0)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.handelskammergesetz-1946-07-24")
+          (string=? f "title") (option-some-of [:option :string] "Neues Handelskammergesetz establishes Bundeskammer der gewerblichen Wirtschaft (Geschichte der Wirtschaftskammern Österreichs)")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "governance-program")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/stmk/wko/geschichte-wirtschaftskammern-oesterreichs-steiermark")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "1946-07-24")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
+          :else (option-none-of [:option :string]))
+        (= i 1)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.first-handelskammer-wien-1848")
+          (string=? f "title") (option-some-of [:option :string] "Errichtung der ersten österreichischen Handelskammer in Wien (Geschichte der Wirtschaftskammern Österreichs)")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "governance-program")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/stmk/wko/geschichte-wirtschaftskammern-oesterreichs-steiermark")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "1848")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
+          :else (option-none-of [:option :string]))
+        (= i 2)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.wkg-1998-bgbl-i-103-1998")
+          (string=? f "title") (option-some-of [:option :string] "Wirtschaftskammergesetz 1998 (WKG), BGBl. I Nr. 103/1998, in der Fassung BGBl. I Nr. 50/2025: the federal act under which the Wirtschaftskammern and Fachorganisationen are established (text published by WKÖ)")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "statute")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/wkg.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "1998")
+          (string=? f "last-revised-date") (option-some-of [:option :string] "2025")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 3)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.wkg-1998-para-2-mitgliedschaft")
+          (string=? f "title") (option-some-of [:option :string] "WKG 1998 § 2 Mitgliedschaft: members are all physische und juristische Personen sowie sonstige Rechtsträger lawfully carrying on undertakings of Gewerbe, Handwerk, Industrie, Bergbau, Handel, Geld-, Kredit- und Versicherungswesen, Verkehr, Nachrichtenverkehr, Rundfunk, Tourismus und Freizeitwirtschaft and other Dienstleistungen")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "membership-rule")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/wkg.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "1998")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 4)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.wkg-1998-para-3-koerperschaften-oeffentlichen-rechts")
+          (string=? f "title") (option-some-of [:option :string] "WKG 1998 § 3 Wirtschaftskammerorganisation: the Landeskammern, the Bundeskammer, the Fachgruppen and the Fachverbände are Körperschaften öffentlichen Rechts and together form the Wirtschaftskammerorganisation")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/wkg.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "1998")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 5)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.spartenordnung-sieben-sparten")
+          (string=? f "title") (option-some-of [:option :string] "Spartenordnung (SpO) für die Wirtschaftskammern (Rechtsgrundlage § 13 WKG 1998): seven Sparten - Gewerbe und Handwerk, Industrie, Handel, Bank und Versicherung, Transport und Verkehr, Tourismus und Freizeitwirtschaft, Information und Consulting")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "governance-program")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/spartenordnung.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "2004-06-23")
+          (string=? f "last-revised-date") (option-some-of [:option :string] "2013-11-27")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 6)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.fachorganisationsordnung")
+          (string=? f "title") (option-some-of [:option :string] "Fachorganisationsordnung (FOO) (Rechtsgrundlage § 15 WKG 1998): regulates the establishment of the Fachverbände and Fachgruppen, in particular their number, designation and Wirkungsbereich")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "governance-program")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/fachorganisationsordnung.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "2008-06-26")
+          (string=? f "last-revised-date") (option-some-of [:option :string] "2025-06-26")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 7)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.geschaeftsordnung-bundeskammer")
+          (string=? f "title") (option-some-of [:option :string] "Geschäftsordnung der Bundeskammer (WKÖ) (GO) (Rechtsgrundlage § 58 WKG 1998): rules of procedure for the conduct of business of the Bundeskammer")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "governance-program")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/geschaeftsordnung.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "2002-03-12")
+          (string=? f "last-revised-date") (option-some-of [:option :string] "2025-11-26")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 8)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.umlagenordnung-kammerumlage")
+          (string=? f "title") (option-some-of [:option :string] "Umlagenordnung der Bundeskammer (WKÖ) (UO) (Rechtsgrundlage § 129 WKG 1998): implements the Kammerumlage (§ 122) and Grundumlage (§ 123) through which members finance the Wirtschaftskammerorganisation")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "membership-rule")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/umlagenordnung.pdf")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "established-date") (option-some-of [:option :string] "2003-01-22")
+          (string=? f "last-revised-date") (option-some-of [:option :string] "2014-06-25")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        (= i 9)
+        (cond
+          (string=? f "id") (option-some-of [:option :string] "wko.mitgliedsbetriebe-605826")
+          (string=? f "title") (option-some-of [:option :string] "Die Wirtschaftskammern Österreichs vertreten 605.826 Mitgliedsbetriebe (WKÖ organisation page, as published on the retrieval date)")
+          (string=? f "association") (option-some-of [:option :string] "wko")
+          (string=? f "isic") (option-some-of [:option :string] "9411")
+          (string=? f "country") (option-some-of [:option :string] "AUT")
+          (string=? f "kind") (option-some-of [:option :string] "membership-rule")
+          (string=? f "url") (option-some-of [:option :string] "https://www.wko.at/oe/wko/wirtschaftskammer-oesterreich")
+          (string=? f "url-provenance") (option-some-of [:option :string] "official-wko-at")
+          (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-06")
+          :else (option-none-of [:option :string]))
+        :else (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn topic-count [a :string i :i64] :i64
   (if (valid-entry? a i)
-    (if (= i 0) 1 (if (= i 1) 1 0))
+    (cond
+        (= i 0) 1
+        (= i 1) 1
+        (= i 2) 2
+        (= i 3) 2
+        (= i 4) 2
+        (= i 5) 1
+        (= i 6) 1
+        (= i 7) 1
+        (= i 8) 2
+        (= i 9) 1
+        :else 0)
     0))
 
 (defn topic [a :string i :i64 t :i64] [:option :string]
   (if (valid-entry? a i)
-    (if (= i 0)
-      (if (= t 0) (option-some-of [:option :string] "governance") (option-none-of [:option :string]))
-    (if (= i 1)
-      (if (= t 0) (option-some-of [:option :string] "governance") (option-none-of [:option :string]))
-    (option-none-of [:option :string])))
+    (cond
+        (= i 0)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            :else (option-none-of [:option :string]))
+        (= i 1)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            :else (option-none-of [:option :string]))
+        (= i 2)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            (= t 1) (option-some-of [:option :string] "statute")
+            :else (option-none-of [:option :string]))
+        (= i 3)
+        (cond
+            (= t 0) (option-some-of [:option :string] "membership")
+            (= t 1) (option-some-of [:option :string] "statute")
+            :else (option-none-of [:option :string]))
+        (= i 4)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            (= t 1) (option-some-of [:option :string] "corporate-form")
+            :else (option-none-of [:option :string]))
+        (= i 5)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            :else (option-none-of [:option :string]))
+        (= i 6)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            :else (option-none-of [:option :string]))
+        (= i 7)
+        (cond
+            (= t 0) (option-some-of [:option :string] "governance")
+            :else (option-none-of [:option :string]))
+        (= i 8)
+        (cond
+            (= t 0) (option-some-of [:option :string] "membership")
+            (= t 1) (option-some-of [:option :string] "finance")
+            :else (option-none-of [:option :string]))
+        (= i 9)
+        (cond
+            (= t 0) (option-some-of [:option :string] "membership")
+            :else (option-none-of [:option :string]))
+        :else (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn by-topic-count [a :string candidate :string] :i64
   (if (association-covered? a)
-    (if (string=? candidate "governance") 2 0)
+    (cond
+      (string=? candidate "governance") 7
+      (string=? candidate "statute") 2
+      (string=? candidate "membership") 3
+      (string=? candidate "corporate-form") 1
+      (string=? candidate "finance") 1
+      :else 0)
     0))
 
 (defn by-topic-id [a :string candidate :string i :i64] [:option :string]
   (if (association-covered? a)
     (if (= i 0)
-      (if (string=? candidate "governance") (entry-field a 0 "id") (option-none-of [:option :string]))
+      (cond
+        (string=? candidate "governance") (entry-field a 0 "id")
+        (string=? candidate "statute") (entry-field a 2 "id")
+        (string=? candidate "membership") (entry-field a 3 "id")
+        (string=? candidate "corporate-form") (entry-field a 4 "id")
+        (string=? candidate "finance") (entry-field a 8 "id")
+        :else (option-none-of [:option :string]))
       (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn coverage-note [a :string] [:option :string]
   (if (association-covered? a)
     (option-some-of [:option :string]
-      "cloud-itonami-assoc-9411-aut-wko Wave 0 (ADR-2607141700): 2 wko entries seeded with an official citation. Extend the sovereign catalog; never fabricate a rule id/url.")
+      "cloud-itonami-assoc-9411-aut-wko Wave 0 (ADR-2607141700): 10 wko entries seeded with official citations. Extend the sovereign catalog; never fabricate a rule id/url.")
     (option-none-of [:option :string])))
 
 (defn main [] :i64 0)
