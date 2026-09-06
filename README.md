@@ -38,17 +38,46 @@ fabricate one.
 
 ## Data
 
-- `src/association/facts.cljc` — the catalog, source of truth.
+- `data/datascript-tx.edn` — the written order of record. Both
+  `src/association/facts.cljc` and `src/association_facts.kotoba` say
+  the same thing; the parity test compares them field by field, so
+  neither can drift without the suite saying so.
+- `src/association/facts.cljc` — the catalog as Clojure.
+- `src/association_facts.kotoba` — the same catalog as Kotoba, which
+  reaches the oracle, wasm and both native ISAs.
 - `schema/association-rule.edn` — DataScript schema.
-- `data/datascript-tx.edn` — derived DataScript tx-data (query this
-  alongside other `cloud-itonami`/`etzhayyim` compliance-fact sources via
-  `com-junkawasaki/root`'s `scripts/compliance-fact-query.cljs`).
+- Query alongside other `cloud-itonami`/`etzhayyim` compliance-fact
+  sources via `com-junkawasaki/root`'s
+  `scripts/compliance-fact-query.cljs`.
 
-Both entries directly WebFetch-verified against `wko.at`'s own
+Ten entries, each carrying a citation on WKÖ's own domain that was
+fetched and checked before it was written down.
+
+The two **history** entries were verified against `wko.at`'s own
 "Geschichte der Wirtschaftskammern Österreichs" page: the 24 July
 1946 Neues Handelskammergesetz (establishing the Bundeskammer der
 gewerblichen Wirtschaft) and the 1848 establishment of Austria's
 first trade chamber in Vienna.
+
+The **statutory and constitutive** entries were read directly from
+the instruments WKÖ publishes at `/oe/wko/rechtliches`:
+
+| Entry | Instrument | Legal basis |
+|---|---|---|
+| `wkg-1998-*` (3) | Wirtschaftskammergesetz 1998 (WKG) | BGBl. I Nr. 103/1998, idF BGBl. I Nr. 50/2025 |
+| `spartenordnung-sieben-sparten` | Spartenordnung (SpO) | § 13 WKG |
+| `fachorganisationsordnung` | Fachorganisationsordnung (FOO) | § 15 WKG |
+| `geschaeftsordnung-bundeskammer` | Geschäftsordnung (GO) | § 58 WKG |
+| `umlagenordnung-kammerumlage` | Umlagenordnung (UO) | § 129 WKG |
+
+`:established-date` and `:last-revised-date` are the *Beschluss* dates
+printed on each instrument's own cover page — not dates inferred from
+elsewhere. The 605.826 `Mitgliedsbetriebe` figure is what WKÖ's
+organisation page stated on the retrieval date, and is recorded as
+such rather than as a standing fact.
+
+Wikidata (Q248843) gives a conflicting 1839 "inception date" that no
+directly-read primary source corroborated, so it is not used.
 
 ## License
 
